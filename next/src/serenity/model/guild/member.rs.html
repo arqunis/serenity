@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/model/guild/member.rs`."><title>member.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-650bd49d.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="serenity" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0-nightly (1a833e165 2026-07-29)" data-channel="nightly" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-d4bd101e.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">serenity/model/guild/</div>member.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#[cfg(feature = <span class="string">"cache"</span>)]
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/model/guild/member.rs`."><title>member.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="serenity" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (087137af9 2026-12-26)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">serenity/model/guild/</div>member.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#[cfg(feature = <span class="string">"cache"</span>)]
 <a href=#2 id=2 data-nosnippet>2</a></span><span class="kw">use </span>std::cmp::Reverse;
 <a href=#3 id=3 data-nosnippet>3</a><span class="kw">use </span>std::fmt;
 <a href=#4 id=4 data-nosnippet>4</a>
@@ -20,7 +20,7 @@
 <a href=#20 id=20 data-nosnippet>20</a></span><span class="attr">#[bool_to_bitflags::bool_to_bitflags]
 <a href=#21 id=21 data-nosnippet>21</a>#[cfg_attr(feature = <span class="string">"typesize"</span>, derive(typesize::derive::TypeSize))]
 <a href=#22 id=22 data-nosnippet>22</a>#[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize)]
-<a href=#23 id=23 data-nosnippet>23</a>#[non_exhaustive]
+<a href=#23 id=23 data-nosnippet>23</a>#[cfg_attr(not(feature = <span class="string">"unstable_exhaustive_types"</span>), non_exhaustive)]
 <a href=#24 id=24 data-nosnippet>24</a></span><span class="kw">pub struct </span>Member {
 <a href=#25 id=25 data-nosnippet>25</a>    <span class="doccomment">/// Attached User struct.
 <a href=#26 id=26 data-nosnippet>26</a>    </span><span class="kw">pub </span>user: User,
@@ -177,70 +177,70 @@
 <a href=#177 id=177 data-nosnippet>177</a>        roles.iter().find(|r| r.colour.<span class="number">0 </span>!= default.<span class="number">0</span>).map(|r| r.colour)
 <a href=#178 id=178 data-nosnippet>178</a>    }
 <a href=#179 id=179 data-nosnippet>179</a>
-<a href=#180 id=180 data-nosnippet>180</a>    <span class="doccomment">/// Returns the "default channel" of the guild for the member. (This returns the first channel
-<a href=#181 id=181 data-nosnippet>181</a>    /// that can be read by the member, if there isn't one returns [`None`])
-<a href=#182 id=182 data-nosnippet>182</a>    </span><span class="attr">#[cfg(feature = <span class="string">"cache"</span>)]
-<a href=#183 id=183 data-nosnippet>183</a>    </span><span class="kw">pub fn </span>default_channel(<span class="kw-2">&amp;</span><span class="self">self</span>, cache: <span class="kw-2">&amp;</span>Cache) -&gt; <span class="prelude-ty">Option</span>&lt;GuildChannel&gt; {
-<a href=#184 id=184 data-nosnippet>184</a>        <span class="kw">let </span>guild = <span class="self">self</span>.guild_id.to_guild_cached(cache)<span class="question-mark">?</span>;
-<a href=#185 id=185 data-nosnippet>185</a>
-<a href=#186 id=186 data-nosnippet>186</a>        <span class="kw">let </span>member = guild.members.get(<span class="kw-2">&amp;</span><span class="self">self</span>.user.id)<span class="question-mark">?</span>;
-<a href=#187 id=187 data-nosnippet>187</a>
-<a href=#188 id=188 data-nosnippet>188</a>        <span class="kw">for </span>channel <span class="kw">in </span><span class="kw-2">&amp;</span>guild.channels {
-<a href=#189 id=189 data-nosnippet>189</a>            <span class="kw">if </span>channel.base.kind != ChannelType::Category
-<a href=#190 id=190 data-nosnippet>190</a>                &amp;&amp; guild.user_permissions_in(channel, member).view_channel()
-<a href=#191 id=191 data-nosnippet>191</a>            {
-<a href=#192 id=192 data-nosnippet>192</a>                <span class="kw">return </span><span class="prelude-val">Some</span>(channel.clone());
-<a href=#193 id=193 data-nosnippet>193</a>            }
-<a href=#194 id=194 data-nosnippet>194</a>        }
-<a href=#195 id=195 data-nosnippet>195</a>
-<a href=#196 id=196 data-nosnippet>196</a>        <span class="prelude-val">None
-<a href=#197 id=197 data-nosnippet>197</a>    </span>}
-<a href=#198 id=198 data-nosnippet>198</a>
-<a href=#199 id=199 data-nosnippet>199</a>    <span class="doccomment">/// Times the user out until `time`.
-<a href=#200 id=200 data-nosnippet>200</a>    ///
-<a href=#201 id=201 data-nosnippet>201</a>    /// Requires the [Moderate Members] permission.
-<a href=#202 id=202 data-nosnippet>202</a>    ///
-<a href=#203 id=203 data-nosnippet>203</a>    /// **Note**: [Moderate Members]: crate::model::permission::Permissions::MODERATE_MEMBERS
-<a href=#204 id=204 data-nosnippet>204</a>    ///
-<a href=#205 id=205 data-nosnippet>205</a>    /// # Errors
-<a href=#206 id=206 data-nosnippet>206</a>    ///
-<a href=#207 id=207 data-nosnippet>207</a>    /// Returns [`Error::Http`] if the current user lacks permission or if `time` is greater than
-<a href=#208 id=208 data-nosnippet>208</a>    /// 28 days from the current time.
-<a href=#209 id=209 data-nosnippet>209</a>    ///
-<a href=#210 id=210 data-nosnippet>210</a>    /// [Moderate Members]: Permissions::MODERATE_MEMBERS
-<a href=#211 id=211 data-nosnippet>211</a>    </span><span class="attr">#[doc(alias = <span class="string">"timeout"</span>)]
-<a href=#212 id=212 data-nosnippet>212</a>    </span><span class="kw">pub async fn </span>disable_communication_until(
-<a href=#213 id=213 data-nosnippet>213</a>        <span class="kw-2">&amp;mut </span><span class="self">self</span>,
-<a href=#214 id=214 data-nosnippet>214</a>        http: <span class="kw-2">&amp;</span>Http,
-<a href=#215 id=215 data-nosnippet>215</a>        time: Timestamp,
-<a href=#216 id=216 data-nosnippet>216</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;()&gt; {
-<a href=#217 id=217 data-nosnippet>217</a>        <span class="kw">let </span>builder = EditMember::new().disable_communication_until(time);
-<a href=#218 id=218 data-nosnippet>218</a>        <span class="kw">match </span><span class="self">self</span>.guild_id.edit_member(http, <span class="self">self</span>.user.id, builder).<span class="kw">await </span>{
-<a href=#219 id=219 data-nosnippet>219</a>            <span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {
-<a href=#220 id=220 data-nosnippet>220</a>                <span class="self">self</span>.communication_disabled_until = <span class="prelude-val">Some</span>(time);
-<a href=#221 id=221 data-nosnippet>221</a>                <span class="prelude-val">Ok</span>(())
-<a href=#222 id=222 data-nosnippet>222</a>            },
-<a href=#223 id=223 data-nosnippet>223</a>            <span class="prelude-val">Err</span>(why) =&gt; <span class="prelude-val">Err</span>(why),
-<a href=#224 id=224 data-nosnippet>224</a>        }
-<a href=#225 id=225 data-nosnippet>225</a>    }
-<a href=#226 id=226 data-nosnippet>226</a>
-<a href=#227 id=227 data-nosnippet>227</a>    <span class="doccomment">/// Calculates the member's display name.
-<a href=#228 id=228 data-nosnippet>228</a>    ///
-<a href=#229 id=229 data-nosnippet>229</a>    /// The nickname takes priority over the member's username if it exists.
-<a href=#230 id=230 data-nosnippet>230</a>    </span><span class="attr">#[must_use]
-<a href=#231 id=231 data-nosnippet>231</a>    </span><span class="kw">pub fn </span>display_name(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>str {
-<a href=#232 id=232 data-nosnippet>232</a>        <span class="self">self</span>.nick.as_ref().or(<span class="self">self</span>.user.global_name.as_ref()).unwrap_or(<span class="kw-2">&amp;</span><span class="self">self</span>.user.name)
-<a href=#233 id=233 data-nosnippet>233</a>    }
-<a href=#234 id=234 data-nosnippet>234</a>
-<a href=#235 id=235 data-nosnippet>235</a>    <span class="doccomment">/// Returns the DiscordTag of a Member, taking possible nickname into account.
-<a href=#236 id=236 data-nosnippet>236</a>    </span><span class="attr">#[must_use]
-<a href=#237 id=237 data-nosnippet>237</a>    #[deprecated = <span class="string">"Use User::tag to get the correct Discord username format or Self::display_name for the name that users will see."</span>]
-<a href=#238 id=238 data-nosnippet>238</a>    </span><span class="kw">pub fn </span>distinct(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; String {
-<a href=#239 id=239 data-nosnippet>239</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(discriminator) = <span class="self">self</span>.user.discriminator {
-<a href=#240 id=240 data-nosnippet>240</a>            <span class="macro">format!</span>(<span class="string">"{}#{:04}"</span>, <span class="self">self</span>.display_name(), discriminator.get())
-<a href=#241 id=241 data-nosnippet>241</a>        } <span class="kw">else </span>{
-<a href=#242 id=242 data-nosnippet>242</a>            <span class="self">self</span>.display_name().to_string()
-<a href=#243 id=243 data-nosnippet>243</a>        }
+<a href=#180 id=180 data-nosnippet>180</a>    <span class="doccomment">/// Returns the "default channel" of the guild for the member.
+<a href=#181 id=181 data-nosnippet>181</a>    ///
+<a href=#182 id=182 data-nosnippet>182</a>    /// This returns the first text-only channel that the member can view, or [`None`] if there
+<a href=#183 id=183 data-nosnippet>183</a>    /// isn't one.
+<a href=#184 id=184 data-nosnippet>184</a>    ///
+<a href=#185 id=185 data-nosnippet>185</a>    /// This will clone the channel out of the cache. If you only need a reference, use
+<a href=#186 id=186 data-nosnippet>186</a>    /// [`Guild::default_channel`].
+<a href=#187 id=187 data-nosnippet>187</a>    ///
+<a href=#188 id=188 data-nosnippet>188</a>    /// **Note**: Bots cannot view permission overwrites on obfuscated channels. Results will be
+<a href=#189 id=189 data-nosnippet>189</a>    /// inaccurate if the member's default channel is an obfuscated channel with access granted
+<a href=#190 id=190 data-nosnippet>190</a>    /// via permission overwrites on that channel.
+<a href=#191 id=191 data-nosnippet>191</a>    </span><span class="attr">#[cfg(feature = <span class="string">"cache"</span>)]
+<a href=#192 id=192 data-nosnippet>192</a>    </span><span class="kw">pub fn </span>default_channel(<span class="kw-2">&amp;</span><span class="self">self</span>, cache: <span class="kw-2">&amp;</span>Cache) -&gt; <span class="prelude-ty">Option</span>&lt;MaybeObfuscated&gt; {
+<a href=#193 id=193 data-nosnippet>193</a>        <span class="kw">let </span>guild = <span class="self">self</span>.guild_id.to_guild_cached(cache)<span class="question-mark">?</span>;
+<a href=#194 id=194 data-nosnippet>194</a>        <span class="kw">let </span><span class="kw-2">mut </span>sorted = guild
+<a href=#195 id=195 data-nosnippet>195</a>            .channels()
+<a href=#196 id=196 data-nosnippet>196</a>            .filter(|<span class="kw-2">&amp;</span>channel| {
+<a href=#197 id=197 data-nosnippet>197</a>                channel.kind() != ChannelType::Category
+<a href=#198 id=198 data-nosnippet>198</a>                    &amp;&amp; channel.kind() != ChannelType::Voice
+<a href=#199 id=199 data-nosnippet>199</a>                    &amp;&amp; channel.kind() != ChannelType::Stage
+<a href=#200 id=200 data-nosnippet>200</a>                    &amp;&amp; guild.user_permissions_in(channel, <span class="self">self</span>).view_channel()
+<a href=#201 id=201 data-nosnippet>201</a>            })
+<a href=#202 id=202 data-nosnippet>202</a>            .collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;();
+<a href=#203 id=203 data-nosnippet>203</a>        sorted.sort_unstable_by_key(|channel| channel.position());
+<a href=#204 id=204 data-nosnippet>204</a>        sorted.first().map(|<span class="kw-2">&amp;</span>gc_ref| <span class="kw">match </span>gc_ref {
+<a href=#205 id=205 data-nosnippet>205</a>            GuildChannelRef::Viewable(gc) =&gt; MaybeObfuscated::Viewable(gc.clone()),
+<a href=#206 id=206 data-nosnippet>206</a>            GuildChannelRef::Obfuscated(oc) =&gt; MaybeObfuscated::Obfuscated(<span class="kw-2">*</span>oc),
+<a href=#207 id=207 data-nosnippet>207</a>        })
+<a href=#208 id=208 data-nosnippet>208</a>    }
+<a href=#209 id=209 data-nosnippet>209</a>
+<a href=#210 id=210 data-nosnippet>210</a>    <span class="doccomment">/// Times the user out until `time`.
+<a href=#211 id=211 data-nosnippet>211</a>    ///
+<a href=#212 id=212 data-nosnippet>212</a>    /// Requires the [Moderate Members] permission.
+<a href=#213 id=213 data-nosnippet>213</a>    ///
+<a href=#214 id=214 data-nosnippet>214</a>    /// **Note**: [Moderate Members]: crate::model::permission::Permissions::MODERATE_MEMBERS
+<a href=#215 id=215 data-nosnippet>215</a>    ///
+<a href=#216 id=216 data-nosnippet>216</a>    /// # Errors
+<a href=#217 id=217 data-nosnippet>217</a>    ///
+<a href=#218 id=218 data-nosnippet>218</a>    /// Returns [`Error::Http`] if the current user lacks permission or if `time` is greater than
+<a href=#219 id=219 data-nosnippet>219</a>    /// 28 days from the current time.
+<a href=#220 id=220 data-nosnippet>220</a>    ///
+<a href=#221 id=221 data-nosnippet>221</a>    /// [Moderate Members]: Permissions::MODERATE_MEMBERS
+<a href=#222 id=222 data-nosnippet>222</a>    </span><span class="attr">#[doc(alias = <span class="string">"timeout"</span>)]
+<a href=#223 id=223 data-nosnippet>223</a>    </span><span class="kw">pub async fn </span>disable_communication_until(
+<a href=#224 id=224 data-nosnippet>224</a>        <span class="kw-2">&amp;mut </span><span class="self">self</span>,
+<a href=#225 id=225 data-nosnippet>225</a>        http: <span class="kw-2">&amp;</span>Http,
+<a href=#226 id=226 data-nosnippet>226</a>        time: Timestamp,
+<a href=#227 id=227 data-nosnippet>227</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;()&gt; {
+<a href=#228 id=228 data-nosnippet>228</a>        <span class="kw">let </span>builder = EditMember::new().disable_communication_until(time);
+<a href=#229 id=229 data-nosnippet>229</a>        <span class="kw">match </span><span class="self">self</span>.guild_id.edit_member(http, <span class="self">self</span>.user.id, builder).<span class="kw">await </span>{
+<a href=#230 id=230 data-nosnippet>230</a>            <span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {
+<a href=#231 id=231 data-nosnippet>231</a>                <span class="self">self</span>.communication_disabled_until = <span class="prelude-val">Some</span>(time);
+<a href=#232 id=232 data-nosnippet>232</a>                <span class="prelude-val">Ok</span>(())
+<a href=#233 id=233 data-nosnippet>233</a>            },
+<a href=#234 id=234 data-nosnippet>234</a>            <span class="prelude-val">Err</span>(why) =&gt; <span class="prelude-val">Err</span>(why),
+<a href=#235 id=235 data-nosnippet>235</a>        }
+<a href=#236 id=236 data-nosnippet>236</a>    }
+<a href=#237 id=237 data-nosnippet>237</a>
+<a href=#238 id=238 data-nosnippet>238</a>    <span class="doccomment">/// Calculates the member's display name.
+<a href=#239 id=239 data-nosnippet>239</a>    ///
+<a href=#240 id=240 data-nosnippet>240</a>    /// The nickname takes priority over the member's username if it exists.
+<a href=#241 id=241 data-nosnippet>241</a>    </span><span class="attr">#[must_use]
+<a href=#242 id=242 data-nosnippet>242</a>    </span><span class="kw">pub fn </span>display_name(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>str {
+<a href=#243 id=243 data-nosnippet>243</a>        <span class="self">self</span>.nick.as_ref().or(<span class="self">self</span>.user.global_name.as_ref()).unwrap_or(<span class="kw-2">&amp;</span><span class="self">self</span>.user.name)
 <a href=#244 id=244 data-nosnippet>244</a>    }
 <a href=#245 id=245 data-nosnippet>245</a>
 <a href=#246 id=246 data-nosnippet>246</a>    <span class="doccomment">/// Edits the member in place with the given data.
@@ -464,7 +464,7 @@
 <a href=#464 id=464 data-nosnippet>464</a></span><span class="attr">#[bool_to_bitflags::bool_to_bitflags]
 <a href=#465 id=465 data-nosnippet>465</a>#[cfg_attr(feature = <span class="string">"typesize"</span>, derive(typesize::derive::TypeSize))]
 <a href=#466 id=466 data-nosnippet>466</a>#[derive(Clone, Debug, Hash, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-<a href=#467 id=467 data-nosnippet>467</a>#[non_exhaustive]
+<a href=#467 id=467 data-nosnippet>467</a>#[cfg_attr(not(feature = <span class="string">"unstable_exhaustive_types"</span>), non_exhaustive)]
 <a href=#468 id=468 data-nosnippet>468</a></span><span class="kw">pub struct </span>PartialMember {
 <a href=#469 id=469 data-nosnippet>469</a>    <span class="doccomment">/// Indicator of whether the member can hear in voice channels.
 <a href=#470 id=470 data-nosnippet>470</a>    </span><span class="attr">#[serde(default)]
